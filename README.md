@@ -17,6 +17,10 @@ Pour « Nouvelle voix off » ou « Traduire en français » : enregistre ta voix
 menu de l'environnement **JILANI MONEY** → **Edit** → **Network secrets** (Secrets réseau) → **Add secret** → nom « Fish Audio », site `api.fish.audio`, en-tête `Authorization`, préfixe `Bearer`, valeur = ta clé.
 Claude s'en sert sans jamais la voir. L'API Fish Audio se paie à l'usage (environ 1 à 2 centimes par vidéo).
 
+## Vidéos « What if » en 3D (façon Zack D. Films)
+Sur le site : **Machine à vidéos → Vidéo automatique → 🌍 What if 3D** → **« Ouvrir mon Claude et commencer »**. Claude Code s'ouvre avec ce dépôt et le message déjà écrit : appuie sur Envoyer.
+Ton Claude te pose 5 questions (niche, langue, sujets, nombre de vidéos, voix), t'explique comment ranger tes clés **Fish Audio** ([créer un compte](https://fish.audio/?aff=5Q5YFTQRCJFZA)) et **Agnès** (platform.agnes-ai.com) dans les « Secrets réseau » de l'environnement, puis fabrique tes vidéos. Elles arrivent sur le site, dans « Mes vidéos ».
+
 ## Ce que contient ce dépôt
 - `CLAUDE.md` : le mode d'emploi lu par Claude.
 - `outils/jm_job.py` : envoie l'avancement et la vidéo finie au site.

@@ -11,7 +11,7 @@ rm -f /tmp/jm-installation.ok /tmp/jm-installation.erreur
     (apt-get install -y -qq ffmpeg zip unzip fonts-noto-color-emoji nodejs || sudo apt-get install -y -qq ffmpeg zip unzip fonts-noto-color-emoji nodejs)
   fi
   # yt-dlp à jour + curl-cffi : sans ce module, TikTok refuse le téléchargement (« no impersonate target is available »).
-  PAQUETS=(faster-whisper "yt-dlp[default,curl-cffi]" opencv-python-headless numpy pillow onnxruntime)
+  PAQUETS=(faster-whisper "yt-dlp[default,curl-cffi]" opencv-python-headless numpy pillow onnxruntime scipy scikit-image)
   python3 -m pip install -q -U --break-system-packages "${PAQUETS[@]}" 2>/dev/null || python3 -m pip install -q -U "${PAQUETS[@]}"
   # Jeton anti-robot YouTube (bgutil-ytdlp-pot-provider, open source) : sans lui, YouTube refuse souvent les serveurs.
   # Facultatif : s'il échoue, le montage marche quand même (sans YouTube).

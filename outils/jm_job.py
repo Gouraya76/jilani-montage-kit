@@ -10,6 +10,8 @@
     python3 outils/jm_job.py echec "raison en une phrase simple"
     python3 outils/jm_job.py pack      -> télécharge le pack JILANI MONEY et l'ouvre dans /workspace/pack
     python3 outils/jm_job.py fish      -> la clé Fish Audio du membre est-elle là ? (« CLÉ OK » / « CLÉ ABSENTE »)
+    python3 outils/jm_job.py whatif    -> télécharge le moteur des vidéos « What if » 3D et l'ouvre dans /workspace/whatif
+    python3 outils/jm_job.py suivant   -> (What if) nouvelle vidéo dans la même discussion : le site crée son travail, livrer l'enverra là
 Uniquement la bibliothèque standard de Python.
 """
 import json, math, os, sys, time, urllib.error, urllib.request
@@ -72,6 +74,21 @@ def main():
             except Exception as err:
                 print('essai', site, ':', err)
         sys.exit('Pack introuvable : vérifie l’accès réseau de l’environnement (jilani-money.com autorisé, ou « Full »).')
+    elif cmd == 'whatif':
+        import io, zipfile
+        dossier = sys.argv[2] if len(sys.argv) > 2 else '/workspace/whatif'
+        for site in ('https://jilani-money.com', 'https://jilani-money.netlify.app'):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(site + '/media/pack-montage/whatif-moteur.zip', headers=UA), timeout=300) as r:
+                    zipfile.ZipFile(io.BytesIO(r.read())).extractall(dossier)
+                print('moteur What if prêt dans', dossier, '-> lis', os.path.join(dossier, 'LISEZMOI-CLAUDE.md')); return
+            except Exception as err:
+                print('essai', site, ':', err)
+        sys.exit('Moteur introuvable : vérifie l’accès réseau de l’environnement (jilani-money.com autorisé, ou « Full »).')
+    elif cmd == 'suivant':
+        d = appel('POST', avec(url_job(), action='suivant'), {})
+        json.dump({'url': d['adresse']}, open(ETAT, 'w'))
+        print('Nouvelle vidéo créée sur le site : la prochaine livraison ira dans ce nouveau travail.')
     elif cmd == 'fish':
         cle = os.environ.get('FISH_API_KEY') or os.environ.get('FISH_AUDIO_API_KEY')
         h = {**UA, 'Accept': 'application/json'}
