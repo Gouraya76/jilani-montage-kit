@@ -1,0 +1,339 @@
+{
+ "compte": "tera24",
+ "sujet": "New York : chef cuisinier Djaki Liang tué par des ados dans le métro",
+ "surcouche": {
+  "ville": "NEW YORK, ÉTATS-UNIS",
+  "date": "8 DÉCEMBRE 2026",
+  "etiquette": "TERRIBLE DRAME À NEW YORK",
+  "l1_noir": "TABASSÉ PAR DES ADOS DANS LE MÉTRO :",
+  "l1_rouge": "JACKY, CHEF CUISINIER, MEURT À 42 ANS !",
+  "l2_blanc": "UN SUSPECT AVAIT 12 ANS AU MOMENT DES FAITS :",
+  "l2_rouge": "L'AMÉRIQUE SOUS LE CHOC !"
+ },
+ "blocs": [
+  {
+   "type": "voix",
+   "phrases": [
+    "Un terrible drame à New York."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 50.5,
+     "fin": 55.5,
+     "mention": "IMAGES : EURONEWS"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Il s'appelait Djaki Liang.",
+    "Chef cuisinier de quarante-deux ans, il rentrait chez lui en métro après sa journée de travail."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 4.7,
+     "fin": 7.8,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 83.0,
+     "fin": 88.0,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Le vingt-cinq novembre au soir, dans une rame à Brooklyn, un groupe d'adolescents s'en prend à lui."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 12.0,
+     "fin": 15.5,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3lkie.mp4",
+     "debut": 8.0,
+     "fin": 11.8,
+     "crop": [
+      0,
+      580,
+      0,
+      480
+     ],
+     "mention": "IMAGES : LE PARISIEN"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Il est roué de coups, d'abord dans le wagon, puis sur le quai de la station Fort Hamilton Parkway."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 23.0,
+     "fin": 25.8,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 55.0,
+     "fin": 58.0,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Selon Le Parisien, le plus jeune, âgé de douze ans au moment des faits, lui aurait piétiné le visage."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3lkie.mp4",
+     "debut": 12.5,
+     "fin": 16.0,
+     "crop": [
+      0,
+      580,
+      0,
+      480
+     ],
+     "mention": "IMAGES : LE PARISIEN"
+    },
+    {
+     "src": "ext/xc3lkie.mp4",
+     "debut": 75.0,
+     "fin": 78.0,
+     "crop": [
+      0,
+      580,
+      0,
+      480
+     ],
+     "mention": "IMAGES : LE PARISIEN"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Transporté à l'hôpital, Djaki Liang est plongé dans le coma.",
+    "Il meurt le quatre décembre, neuf jours après l'agression."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 8.0,
+     "fin": 11.8,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 61.0,
+     "fin": 63.9,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Trois adolescents ont été arrêtés : deux garçons de dix-sept et treize ans, et une jeune fille de quinze ans."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 15.0,
+     "fin": 19.8,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 29.0,
+     "fin": 31.9,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Les deux garçons devraient être poursuivis pour homicide.",
+    "Mais à cause de son âge, le plus jeune ne risquerait qu'un placement de dix-huit mois maximum."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 43.0,
+     "fin": 48.5,
+     "mention": "IMAGES : EURONEWS"
+    },
+    {
+     "src": "ext/xc3lkie.mp4",
+     "debut": 79.5,
+     "fin": 86.5,
+     "crop": [
+      0,
+      580,
+      0,
+      480
+     ],
+     "mention": "IMAGES : LE PARISIEN"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Le maire de New York, Zohran Mamdani, dénonce un acte ignoble.",
+    "Et des milliers de personnes ont marché pour réclamer justice."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 70.0,
+     "fin": 79.5,
+     "crop": [
+      0,
+      600,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 16.0,
+     "fin": 21.0,
+     "mention": "IMAGES : EURONEWS"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Une cagnotte pour sa famille a déjà dépassé les cinq millions de dollars."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3d2je.mp4",
+     "debut": 49.7,
+     "fin": 51.9,
+     "crop": [
+      0,
+      756,
+      0,
+      608
+     ],
+     "mention": "IMAGES : BFMTV"
+    },
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 13.0,
+     "fin": 15.9,
+     "mention": "IMAGES : EURONEWS"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Donald Trump, lui, a réclamé une lourde peine contre l'un des adolescents."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 34.0,
+     "fin": 39.5,
+     "mention": "IMAGES : EURONEWS"
+    }
+   ]
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Selon vous, un adolescent de cet âge doit-il être jugé comme un adulte ?",
+    "Donnez votre avis en commentaire, et abonnez-vous à TERA 24."
+   ],
+   "visuels": [
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 21.0,
+     "fin": 28.9,
+     "mention": "IMAGES : EURONEWS"
+    },
+    {
+     "src": "ext/xc3gos2.mp4",
+     "debut": 29.0,
+     "fin": 33.9,
+     "mention": "IMAGES : EURONEWS"
+    }
+   ]
+  }
+ ],
+ "tempo": 0.96
+}

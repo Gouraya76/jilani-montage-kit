@@ -5,7 +5,7 @@
     python3 sources.py films [page] [visited|recent]    -> extraits officiels de films/séries (AlloCiné « EXTRAIT »), les plus vus ou les plus récents
     python3 sources.py film "titre du film"             -> extraits + bande-annonce d'un film précis
     python3 sources.py telecharger ID_OU_ADRESSE DOSSIER -> DOSSIER/ID.mp4 + DOSSIER/ID_planche.jpg (1 image / s, numérotée)
-    python3 sources.py transcrire FICHIER [debut fin]   -> dialogues minutés d'un extrait (Whisper), pour comprendre la scène
+    python3 sources.py transcrire FICHIER [debut fin]   -> dialogues minutés d'un extrait (Whisper) ; passage ≤ 20 s : mot par mot (pour couper juste)
 
 YouTube est souvent bloqué depuis ces machines : utiliser Dailymotion en priorité.
 """
@@ -85,5 +85,9 @@ if __name__ == '__main__':
         import numpy as np
         au = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-ss', str(d0), '-t', str(d1 - d0), '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
                                           capture_output=True).stdout, np.float32)
-        segs, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(au, language='fr', beam_size=5)
-        for s in segs: print(f'{d0 + s.start:7.1f} -> {d0 + s.end:7.1f}  {s.text.strip()}')
+        mots = d1 - d0 <= 20      # court passage : un mot par ligne avec son instant exact (pour couper une scène au bon endroit)
+        segs, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(au, language='fr', beam_size=5, word_timestamps=mots)
+        for s in segs:
+            if mots:
+                for w in s.words: print(f'{d0 + w.start:7.2f} -> {d0 + w.end:7.2f}  {w.word.strip()}')
+            else: print(f'{d0 + s.start:7.1f} -> {d0 + s.end:7.1f}  {s.text.strip()}')

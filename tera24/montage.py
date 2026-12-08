@@ -12,7 +12,7 @@ projet.json (voir CONSIGNES.md pour un exemple complet) :
   "titre_film": "INCEPTION (2010)",                          (mikage : sous l'image)
   "sous_titres": true|false               (défaut : true pour mikage, false pour tera24)
   "blocs": [
-    {"type": "voix", "phrases": ["...", "..."], "visuels": [VISUEL, ...]},
+    {"type": "voix", "phrases": ["...", "..."], "visuels": [VISUEL, ...], "ecran": ["...", "..."] (facultatif : texte des sous-titres si différent)},
     {"type": "scene", "src": "ext/film.mp4", "debut": 12.0, "fin": 31.5, "mention": "EXTRAIT : ..."}
   ]
 }
@@ -49,8 +49,9 @@ def chronologie():
         t0 = t
         if b['type'] == 'voix':
             t += ENTREE
-            for ph in b['phrases']:
-                phrases.append({'i': k, 'debut': round(t, 3), 'fin': round(t + durees[k], 3), 'texte': ph, 'bloc': bi})
+            ecran = b.get('ecran', b['phrases'])      # texte affiché en sous-titre (ex. « 1972 » au lieu de « mille neuf cent… »)
+            for j, ph in enumerate(b['phrases']):
+                phrases.append({'i': k, 'debut': round(t, 3), 'fin': round(t + durees[k], 3), 'texte': ph, 'ecran': ecran[j], 'bloc': bi})
                 t += durees[k] + PAUSE; k += 1
             t += QUEUE - PAUSE
             vis = b['visuels']; n = len(b['phrases'])
@@ -100,7 +101,7 @@ def faire_plan():
         if not p['scene']: continue
         v = p['v']; L = v['fin'] - v['debut']; w = f'{D}tmp/scene{j}.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(v['debut']), '-t', str(L), '-i', chemin(v['src']), '-vn', '-ac', '2', '-ar', '44100', w], check=True)
-        g = min(12, -17 - lufs(w)) * v.get('volume', 1.0); ms = int(p['a'] * 1000)
+        g = min(12, (-17 if TERA else -15) - lufs(w)) * v.get('volume', 1.0); ms = int(p['a'] * 1000)
         entrees += ['-i', w]
         filtres.append(f'[{n}]volume={g:.2f}dB,afade=t=in:d=0.08,afade=t=out:st={max(0, L - 0.25):.2f}:d=0.25,adelay={ms}:all=1[a{n}]'); n += 1
     filtres.append(''.join(f'[a{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0,apad=whole_dur={C["duree"]},atrim=0:{C["duree"]}[o]')
@@ -255,10 +256,10 @@ def bloc_texte(txt, taille, couleur=BLANC, largeur=980, contour=7):
 def morceaux_sous_titres():
     out = []
     for ph in C['phrases']:
-        mots = ph['texte'].replace('«', '').replace('»', '').split(); grp, cur = [], []
+        mots = re.sub(r"\s+([?!:;»])", r"\1", ph.get('ecran', ph['texte'])).replace('«', '').replace('»', '').split(); grp, cur = [], []
         for m in mots:
             cur.append(m)
-            if len(cur) >= 3 or len(' '.join(cur)) >= 16 or m[-1] in '.,!?:;…': grp.append(' '.join(cur)); cur = []
+            if len(cur) >= 3 or len(' '.join(cur)) >= 15 or m[-1] in '.,!?:;…': grp.append(' '.join(cur)); cur = []
         if cur: grp.append(' '.join(cur))
         poids = [len(g) + 3 for g in grp]; tot = sum(poids); acc = 0; d = ph['fin'] - ph['debut']
         for g, p in zip(grp, poids):
@@ -300,7 +301,10 @@ _st_cache = {}
 def sous_titre(f, t, y):
     for a, b, g in ST:
         if a <= t < b:
-            if g not in _st_cache: _st_cache[g] = np_img(texte_img(g, 72, BLANC, contour=8))
+            if g not in _st_cache:
+                im = texte_img(g, 72, BLANC, contour=8)
+                if im.width > 1060: im = im.resize((1060, int(im.height * 1060 / im.width)), Image.LANCZOS)   # jamais hors de l'écran
+                _st_cache[g] = np_img(im)
             p = eout((t - a) / 0.12); coller(f, _st_cache[g], 540, y, lerp(0.85, 1.0, p), 1.0)
             return
 

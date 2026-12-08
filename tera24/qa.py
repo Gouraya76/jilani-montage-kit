@@ -115,8 +115,10 @@ for (w1, a1, b1, _), (w2, a2, b2, _) in zip(hyp, hyp[1:]):
     if a2 - b1 > 1.2 and not any(p['scene'] and b1 - 0.5 <= p['a'] <= a2 for p in C['plans']): alerte(f'silence {b1:.1f}->{a2:.1f} s après « {w1} »')
 for p in C['plans']:
     if p['scene']:
-        dd = [w for w in mots if p['a'] <= w[1] <= p['b']]
-        dire(f'  scène {p["a"]:.1f}-{p["b"]:.1f} s, dialogues entendus : « {" ".join(w[0] for w in dd)[:300]} »')
+        sg, _ = m.transcribe(au[int(p['a'] * 16000):int(p['b'] * 16000)], language='fr', beam_size=5)   # la scène seule (sinon Whisper la saute)
+        dd = ' '.join(s.text.strip() for s in sg)
+        dire(f'  scène {p["a"]:.1f}-{p["b"]:.1f} s, dialogues entendus : « {dd[:600]} »')
+        dire('  -> vérifie que la réplique importante est ENTIÈRE et que la scène ne coupe pas au milieu d\'une phrase')
 
 # ---------------------------------------------------------------- image <-> voix
 dire('=== CE QU\'ON VOIT PENDANT CHAQUE PHRASE (à comparer avec les planches)')

@@ -133,6 +133,9 @@ Durée totale 50 à 90 s. Script 100 % original (jamais recopier une critique).
  ]}
 ```
    - `accroche` : gros texte permanent en haut (≤ 45 caractères, sans emoji).
-   - Couper la scène sur une fin de réplique (vérifie avec `transcrire`), jamais au milieu d'un mot.
-   - Les sous‑titres voix off apparaissent automatiquement (pas pendant la scène).
-5. Fabrication + contrôle qualité + publication comme au §1 (compte `mikage`). Description : phrase d'accroche + question + `#film #cinema #scenecult #mikagefilm` + titre du film en hashtag.
+   - Couper la scène sur une fin de réplique, jamais au milieu d'un mot : les instants de `transcrire` sur tout l'extrait sont approximatifs (±3 s),
+     vérifie la fin avec `python3 sources.py transcrire $J/ext/ID.mp4 FIN-10 FIN+5` (mot par mot) et coupe ~1 s après le dernier mot.
+     La réplique culte doit être ENTIÈRE dans la scène (le contrôle qualité affiche les dialogues entendus pendant la scène : vérifie‑les).
+   - Les sous‑titres voix off apparaissent automatiquement (pas pendant la scène). Si une phrase contient des nombres écrits en lettres pour la voix,
+     ajoute au bloc `"ecran": [...]` (même nombre d'éléments que `phrases`) avec les chiffres (« sorti en 1972 »).
+5. Fabrication + contrôle qualité + publication comme au §1 (compte `mikage`). Description : phrase d'accroche + question + hashtags. **Toujours** `#onregardequoi #whattowatch` (demande du propriétaire), puis `#film #cinema #scenecult #mikagefilm` + le titre du film en hashtag.

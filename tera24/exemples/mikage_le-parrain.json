@@ -1,0 +1,112 @@
+{
+ "compte": "mikage",
+ "sujet": "Le Parrain (1972) : une offre qu'il ne refusera pas",
+ "tempo": 0.97,
+ "accroche": "LA PHRASE QUI A CRÉÉ UNE LÉGENDE",
+ "titre_film": "LE PARRAIN (1972)",
+ "blocs": [
+  {
+   "type": "voix",
+   "phrases": [
+    "Regardez bien cette scène.",
+    "En une seule phrase, cet homme va entrer dans la légende du cinéma."
+   ],
+   "visuels": [
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 46.0,
+     "fin": 51.5,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "src": "ext/x8a3ark.mp4",
+   "debut": 31.0,
+   "fin": 64.6,
+   "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+  },
+  {
+   "type": "voix",
+   "phrases": [
+    "Cette réplique, « une offre qu'il ne refusera pas », est devenue l'une des plus célèbres de l'histoire du cinéma.",
+    "Nous sommes dans Le Parrain, de Francis Ford Coppola, sorti en mille neuf cent soixante-douze.",
+    "Le chanteur Johnny Fontane supplie son parrain, Vito Corleone, de l'aider à obtenir un rôle à Hollywood.",
+    "Et Vito dit ça calmement, avec un simple sourire.",
+    "Quelques scènes plus tard, le producteur qui avait dit non se réveille… avec la tête de son cheval dans son lit.",
+    "Pour ce rôle, Marlon Brando a remporté l'Oscar du meilleur acteur.",
+    "Mais il l'a refusé, pour dénoncer la façon dont Hollywood traitait les Amérindiens.",
+    "Et vous, c'est quoi votre réplique culte préférée ?",
+    "Abonne-toi pour plus de scènes cultes."
+   ],
+   "visuels": [
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 64.8,
+     "fin": 69.8,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 69.8,
+     "fin": 72.0,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 10.0,
+     "fin": 16.0,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 52.0,
+     "fin": 58.0,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 4.0,
+     "fin": 9.8,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 33.0,
+     "fin": 40.0,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 41.0,
+     "fin": 46.5,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 72.0,
+     "fin": 79.8,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    },
+    {
+     "src": "ext/x8a3ark.mp4",
+     "debut": 80.0,
+     "fin": 86.5,
+     "mention": "EXTRAIT : LE PARRAIN — ALLOCINÉ"
+    }
+   ],
+   "ecran": [
+    "Cette réplique, « une offre qu'il ne refusera pas », est devenue l'une des plus célèbres de l'histoire du cinéma.",
+    "Nous sommes dans Le Parrain, de Francis Ford Coppola, sorti en 1972.",
+    "Le chanteur Johnny Fontane supplie son parrain, Vito Corleone, de l'aider à obtenir un rôle à Hollywood.",
+    "Et Vito dit ça calmement, avec un simple sourire.",
+    "Quelques scènes plus tard, le producteur qui avait dit non se réveille… avec la tête de son cheval dans son lit.",
+    "Pour ce rôle, Marlon Brando a remporté l'Oscar du meilleur acteur.",
+    "Mais il l'a refusé, pour dénoncer la façon dont Hollywood traitait les Amérindiens.",
+    "Et vous, c'est quoi votre réplique culte préférée ?",
+    "Abonne-toi pour plus de scènes cultes."
+   ]
+  }
+ ]
+}
