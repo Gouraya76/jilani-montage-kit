@@ -1,5 +1,7 @@
 """Trouver et télécharger des extraits vidéo réels (Dailymotion : chaînes officielles).
 
+    python3 sources.py recent [12]                      -> TERA 24 : actus les plus RÉCENTES d'abord, par tranche d'âge (≤ 12 h, puis 13 h, 14 h… jusqu'à 48 h),
+                                                           ⚠ = fait divers choc probable (meurtre, drame, agression…)
     python3 sources.py actu [HEURES=30]                 -> vidéos des chaînes d'info des dernières heures, les plus vues d'abord
     python3 sources.py chercher "mots clés" [HEURES]    -> recherche d'info sur un sujet précis (toutes chaînes d'info connues)
     python3 sources.py films [page] [visited|recent]    -> extraits officiels de films/séries (AlloCiné « EXTRAIT »), les plus vus ou les plus récents
@@ -26,10 +28,25 @@ def api(params):
     return []
 
 
+try:
+    from zoneinfo import ZoneInfo; PARIS = ZoneInfo('Europe/Paris')
+except Exception: PARIS = None
+import re
+CHOC = re.compile(r"\b(tu[ée]e?s?|morte?s?|meurt|meurtr\w*|assassin\w*|drames?|tragi\w*|agress\w*|poignard\w*|couteau\w*|arme blanche|fusillade|tirs?|"
+                  r"incendi\w*|accident\w*|collision|disparu\w*|disparition|viol\w*|enl[eè]v\w*|kidnapp\w*|f[ée]minicide|infanticide|lynch\w*|"
+                  r"rixe|tabass\w*|battue?|d[ée]c[èe]s|d[ée]c[ée]d\w*|victimes?|cadavre|corps sans vie|explosion|attentat|otages?|noy[ée]\w*|"
+                  r"massacre|tuerie|abattue?|égorg\w*|bless[ée]s? grave\w*|mis en examen|garde à vue|interpell\w*)\b", re.I)
+
+
+def choc(v):
+    return bool(CHOC.search(html.unescape(v['title']) + ' ' + (v.get('description') or '')[:300]))
+
+
 def afficher(vs):
     for v in vs:
-        d = datetime.datetime.fromtimestamp(v['created_time']).strftime('%d/%m %Hh%M')
-        print(f"{v['id']:10s} {d} {v['duration']:4d}s {v['views_total']:>8d} vues  {INFO.get(v['owner.id'], v['owner.username'])[:12]:12s} {html.unescape(v['title'])[:110]}")
+        d = datetime.datetime.fromtimestamp(v['created_time'], PARIS).strftime('%d/%m %Hh%M')
+        age = (time.time() - v['created_time']) / 3600
+        print(f"{'⚠' if choc(v) else ' '} {v['id']:10s} {d} (il y a {age:4.1f} h) {v['duration']:4d}s {v['views_total']:>8d} vues  {INFO.get(v['owner.id'], v['owner.username'])[:12]:12s} {html.unescape(v['title'])[:110]}")
 
 
 def telecharger(ident, dossier):
@@ -62,7 +79,29 @@ def telecharger(ident, dossier):
 
 if __name__ == '__main__':
     a = sys.argv[1]
-    if a == 'actu':
+    if a == 'recent':
+        # l'actu la plus récente d'abord : on regarde ≤ 12 h, puis on élargit heure par heure (13 h, 14 h, … 48 h)
+        base = float(sys.argv[2]) if len(sys.argv) > 2 else 12
+        vs = []
+        for p in range(1, 11):
+            l = api({'owners': ','.join(INFO), 'created_after': int(time.time() - 48 * 3600), 'sort': 'recent', 'limit': 100, 'page': p})
+            vs += l
+            if len(l) < 100: break
+        vus, tous = set(), []
+        for v in vs:
+            if v['id'] in vus or not (25 <= v['duration'] <= 900) or 'météo' in v['title'].lower(): continue
+            vus.add(v['id']); tous.append(v)
+        print("Heure de Paris. ⚠ = fait divers choc probable. Prends le sujet CHOC le plus récent qui a au moins 2 vidéos utilisables.")
+        bornes = [base] + [h for h in range(int(base) + 1, 49)]
+        bas = 0
+        for h in bornes:
+            tr = [v for v in tous if bas * 3600 <= time.time() - v['created_time'] < h * 3600]
+            if tr:
+                print(f'\n===== {"moins de %d h" % h if bas == 0 else "entre %d h et %d h" % (bas, h)} : {len(tr)} vidéos, {sum(map(choc, tr))} ⚠')
+                tr = sorted(tr, key=lambda v: (not choc(v), -v['views_total'])); afficher(tr[:45])
+                if len(tr) > 45: print(f'   … et {len(tr) - 45} autres (moins vues ou pas ⚠)')
+            bas = h
+    elif a == 'actu':
         hrs = float(sys.argv[2]) if len(sys.argv) > 2 else 30
         vs = api({'owners': ','.join(INFO), 'created_after': int(time.time() - hrs * 3600), 'sort': 'visited', 'limit': 100})
         afficher([v for v in vs if 25 <= v['duration'] <= 900 and 'météo' not in v['title'].lower()])

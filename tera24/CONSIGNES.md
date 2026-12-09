@@ -74,8 +74,11 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
 **Style** : extraits vidéo réels (BFMTV, CNews, Europe 1, Le Parisien, RTL, Euronews, Brut…) avec voix off, surcouche TERA 24, aucune image IA.
 
 1. `python3 publier.py historique tera24` → sujets déjà traités (à ne pas refaire).
-2. `python3 sources.py actu 30` (et `python3 sources.py chercher "mots clés" 72` pour un sujet précis).
-   Choisis un **fait divers fort** des dernières 24-36 h : meurtre, assassinat, accident mortel, agression, disparition, incendie mortel, drame familial… ; à défaut, la plus grosse actu du jour.
+2. **L'ACTU LA PLUS RÉCENTE D'ABORD.** `python3 sources.py recent` liste les vidéos des chaînes d'info par âge : « moins de 12 h », puis « entre 12 h et 13 h », « 13 h et 14 h »… (heure de Paris, ⚠ = fait divers choc probable).
+   - Cherche d'abord un sujet **choc publié il y a 12 h maximum**. S'il n'y en a pas, élargis **heure par heure** (13 h, puis 14 h, puis 15 h…) et prends le **premier** sujet choc trouvé : toujours le plus récent possible.
+   - Vérifie aussi avec la recherche web « fait divers » / « drame » + date du jour (ce qui s'est passé **dans la nuit** et ce matin) : un sujet très récent couvert par les sites d'info compte, même si les vidéos arrivent un peu plus tard.
+   - Le sujet doit **choquer et donner envie de savoir / de commenter** : meurtre, assassinat, accident mortel, agression, disparition, incendie mortel, drame familial, enfant victime, affaire judiciaire choc… ; à défaut, la plus grosse actu choc du jour.
+   - Pour un sujet précis : `python3 sources.py chercher "mots clés" 48` (les autres vidéos du même sujet, même plus anciennes, peuvent servir d'images).
    Évite la politique pure, la météo, les plateaux de débat. Il faut **au moins 2 vidéos** de reportage utilisables (des images, pas seulement un plateau).
 3. Vérifie les faits avec la recherche web (au moins 2 sources) : âge, lieu, date, bilan, suites judiciaires.
 4. `python3 sources.py telecharger ID $J/ext` pour 2 à 4 vidéos ; lis leurs planches ; note les bons moments (secondes) et où sont les sous‑titres incrustés (→ `crop`).
