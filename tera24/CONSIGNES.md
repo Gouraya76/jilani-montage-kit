@@ -56,7 +56,8 @@ URL=$(python3 publier.py envoyer $J/montage.mp4 COMPTE/$(date +%Y%m%d_%H%M).mp4)
 Puis l'outil Metricool `createScheduledPost` :
 - `blogId` : celui de la marque du compte (`getBrandSettings` : la marque dont `networksData.tiktokData` vaut `tera24_24`, ou `mikage_film`).
 - `date` : maintenant + 5 minutes, heure de Paris (format `2026-12-08T21:05:00+01:00`).
-- `info` (JSON) : `{"text": "<description + hashtags>", "providers": [{"network": "tiktok"}], "media": ["<URL>"], "autoPublish": true, "draft": false, "publicationDate": {"dateTime": "AAAA-MM-JJTHH:MM:SS", "timezone": "Europe/Paris"}, "tiktokData": {"privacyOption": "PUBLIC_TO_EVERYONE", "disableComment": false, "disableDuet": false, "disableStitch": false, "autoAddMusic": false, "commercialContentThirdParty": false, "commercialContentOwnBrand": false}}`
+- `info` (JSON) : `{"text": "<description + hashtags>", "providers": [{"network": "tiktok"}], "media": ["<URL>"], "autoPublish": true, "draft": false, "publicationDate": {"dateTime": "AAAA-MM-JJTHH:MM:SS", "timezone": "Europe/Paris"}, "tiktokData": {"title": "<titre court, obligatoire>", "privacyOption": "PUBLIC_TO_EVERYONE", "disableComment": false, "disableDuet": false, "disableStitch": false, "autoAddMusic": false, "commercialContentThirdParty": false, "commercialContentOwnBrand": false}}`
+- `tiktokData.title` est OBLIGATOIRE (sinon erreur « TikTok title is required »).
 - Vérifie ensuite avec `getScheduledPosts` que le post est bien programmé.
 Enfin : `python3 publier.py ajouter COMPTE "sujet" "id_source" "$URL"` (évite de refaire le même sujet).
 
