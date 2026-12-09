@@ -1,7 +1,8 @@
 """Surcouche TERA 24 (modèle envoyé par JILANI MONEY le 04/12/2026), tous les textes remplaçables.
 python3 surcouche.py config.json dossier_sortie
-config : {"ville","date","etiquette","l1_noir","l1_rouge","l2_blanc","l2_rouge"}
-Sorties : haut.png (tag + logo, permanent), bas.png (bloc titre 0-5 s), surcouche_modifiee.png (taille d'origine)."""
+config : {"ville","date","etiquette","l1_noir","l1_rouge","l2_blanc","l2_rouge", "sources": ["BFMTV", ...] (facultatif)}
+Sorties : haut.png (tag + logo, permanent), bas.png (bloc titre 0-5 s), surcouche_modifiee.png (taille d'origine),
+          source_K.png (étiquette « SOURCE : … » pour chaque média de "sources")."""
 import sys, json
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -82,6 +83,7 @@ m_r1 = (yy >= 1424) & (yy <= 1475) & (xx > 60) & (xx < 793) & (R > 90) & (R - G 
 m_b2 = (yy >= 1514) & (yy <= 1545) & (xx > 60) & (xx < 810) & (R > 150) & (G > 150) & (B > 150) & (A > 200)
 m_r2 = (yy >= 1553) & (yy <= 1586) & (xx > 60) & (xx < 800) & (R > 70) & (R - G > 50) & (A > 200)
 for m in (m_et, m_n1, m_r1, m_b2, m_r2): a = effacer(a, m, 5)
+vide = a.copy()      # bloc titre sans texte (pour l'étiquette « SOURCE : … »)
 ligne_titre(CFG['etiquette'], 30, (255, 255, 255, 255), 68, 405, 1325, 0.2, ombre=(70, 0, 0, 170))
 ligne_titre(CFG['l1_noir'], 31, (14, 14, 16, 255), 78, 812, 1390, 0.0)
 ligne_titre(CFG['l1_rouge'], 34, (193, 4, 8, 255), 68, 789, 1437, 0.2)
@@ -92,4 +94,13 @@ img = Image.fromarray(a).resize((1080, round(Hs * 1080 / Ws)), Image.LANCZOS)
 plein = Image.new('RGBA', (1080, 1920)); plein.alpha_composite(img, (0, (1920 - img.height) // 2))
 p = np.array(plein); haut = p.copy(); haut[900:] = 0; bas = p.copy(); bas[:900] = 0
 Image.fromarray(haut).save(OUT + '/haut.png'); Image.fromarray(bas).save(OUT + '/bas.png')
-Image.fromarray(a).save(OUT + '/surcouche_modifiee.png'); print('ok')
+Image.fromarray(a).save(OUT + '/surcouche_modifiee.png')
+
+# ---------------------------------------------------------------- étiquette « SOURCE : MÉDIA » (à la place du titre, après 5 s)
+for k, src in enumerate(CFG.get('sources', [])):
+    a = np.zeros_like(vide); a[1308:1369, :470] = vide[1308:1369, :470]
+    ligne_titre('SOURCE : ' + src.upper(), 30, (255, 255, 255, 255), 68, 420, 1325, 0.2, ombre=(70, 0, 0, 170))
+    img = Image.fromarray(a).resize((1080, round(Hs * 1080 / Ws)), Image.LANCZOS)
+    plein = Image.new('RGBA', (1080, 1920)); plein.alpha_composite(img, (0, (1920 - img.height) // 2))
+    plein.save(OUT + f'/source_{k}.png')
+print('ok')

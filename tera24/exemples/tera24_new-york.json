@@ -21,7 +21,7 @@
      "src": "ext/xc3gos2.mp4",
      "debut": 50.5,
      "fin": 55.5,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     }
    ]
   },
@@ -42,7 +42,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3d2je.mp4",
@@ -54,7 +54,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     }
    ]
   },
@@ -74,7 +74,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3lkie.mp4",
@@ -86,7 +86,7 @@
       0,
       480
      ],
-     "mention": "IMAGES : LE PARISIEN"
+     "source": "LE PARISIEN"
     }
    ]
   },
@@ -106,7 +106,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3d2je.mp4",
@@ -118,7 +118,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     }
    ]
   },
@@ -138,7 +138,7 @@
       0,
       480
      ],
-     "mention": "IMAGES : LE PARISIEN"
+     "source": "LE PARISIEN"
     },
     {
      "src": "ext/xc3lkie.mp4",
@@ -150,7 +150,7 @@
       0,
       480
      ],
-     "mention": "IMAGES : LE PARISIEN"
+     "source": "LE PARISIEN"
     }
    ]
   },
@@ -171,7 +171,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3d2je.mp4",
@@ -183,7 +183,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     }
    ]
   },
@@ -203,7 +203,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3d2je.mp4",
@@ -215,7 +215,7 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     }
    ]
   },
@@ -230,7 +230,7 @@
      "src": "ext/xc3gos2.mp4",
      "debut": 43.0,
      "fin": 48.5,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     },
     {
      "src": "ext/xc3lkie.mp4",
@@ -242,7 +242,7 @@
       0,
       480
      ],
-     "mention": "IMAGES : LE PARISIEN"
+     "source": "LE PARISIEN"
     }
    ]
   },
@@ -263,13 +263,13 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3gos2.mp4",
      "debut": 16.0,
      "fin": 21.0,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     }
    ]
   },
@@ -289,13 +289,13 @@
       0,
       608
      ],
-     "mention": "IMAGES : BFMTV"
+     "source": "BFMTV"
     },
     {
      "src": "ext/xc3gos2.mp4",
      "debut": 13.0,
      "fin": 15.9,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     }
    ]
   },
@@ -309,7 +309,7 @@
      "src": "ext/xc3gos2.mp4",
      "debut": 34.0,
      "fin": 39.5,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     }
    ]
   },
@@ -324,13 +324,13 @@
      "src": "ext/xc3gos2.mp4",
      "debut": 21.0,
      "fin": 28.9,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     },
     {
      "src": "ext/xc3gos2.mp4",
      "debut": 29.0,
      "fin": 33.9,
-     "mention": "IMAGES : EURONEWS"
+     "source": "EURONEWS"
     }
    ]
   }

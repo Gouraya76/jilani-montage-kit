@@ -16,16 +16,19 @@ projet.json (voir CONSIGNES.md pour un exemple complet) :
     {"type": "scene", "src": "ext/film.mp4", "debut": 12.0, "fin": 31.5, "mention": "EXTRAIT : ..."}
   ]
 }
-VISUEL = {"src": "ext/x.mp4", "debut": 3.4, "fin": 9.9, "mention": "IMAGES : BFMTV", "crop": [y0, y1, x0, x1], "mode": "carte"|"plein", "poids": 1}
-       | {"src": "photos/p.jpg", "mention": "PHOTO : AUTEUR / CC BY-SA 4.0", "mode": "plein"|"carte", "mouv": "droite"}
+VISUEL = {"src": "ext/x.mp4", "debut": 3.4, "fin": 9.9, "source": "BFMTV", "crop": [y0, y1, x0, x1], "mode": "carte"|"plein", "poids": 1}
+       | {"src": "photos/p.jpg", "source": "AUTEUR / CC BY-SA 4.0", "mode": "plein"|"carte", "mouv": "droite"}
 Bloc "voix" : les phrases sont lues l'une après l'autre, les visuels se partagent la durée du bloc (selon "poids").
 Bloc "scene" : l'extrait passe AVEC SON SON D'ORIGINE, sans voix off.
+TERA 24 : « SOURCE : <source> » s'affiche en bas à la place du titre (après 5 s) ; les logos des médias
+sont effacés automatiquement (logos.py). Visuel : "logo": false pour ne rien effacer, "masquer": [[x0,y0,x1,y1]] en plus.
 """
 import json, os, subprocess, sys, re
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import *
+import logos
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 D = sys.argv[1].rstrip('/') + '/'
@@ -39,6 +42,21 @@ IMAGES_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.bmp')
 
 
 def chemin(src): return src if src.startswith('/') else D + src
+
+
+def source_de(v):
+    """Nom du média affiché « SOURCE : … » (champ "source", sinon la mention sans « IMAGES : »)."""
+    s = v.get('source') or v.get('mention') or ''
+    return re.sub(r'^\s*(IMAGES?|EXTRAITS?|PHOTOS?|VIDÉOS?|VIDEOS?)\s*:\s*', '', s, flags=re.I).strip()
+
+
+def sources_du_projet():
+    out = []
+    for b in P['blocs']:
+        for v in (b.get('visuels', []) if b['type'] == 'voix' else [b]):
+            s = source_de(v)
+            if s and s not in out: out.append(s)
+    return out
 
 
 # ================================================================ chronologie
@@ -88,7 +106,7 @@ def faire_plan():
         f.write(f'DURÉE TOTALE {C["duree"]:.2f} s\n\n=== PLANS (ce qu\'on voit)\n')
         for p in C['plans']:
             v = p['v']; extra = f'[{v.get("debut", "")}-{v.get("fin", "")}]' if 'debut' in v else ''
-            f.write(f'{p["a"]:7.2f} -> {p["b"]:7.2f}  {"SCÈNE (son d origine)" if p["scene"] else "voix"}  {v["src"]} {extra}  {v.get("mention", "")}\n')
+            f.write(f'{p["a"]:7.2f} -> {p["b"]:7.2f}  {"SCÈNE (son d origine)" if p["scene"] else "voix"}  {v["src"]} {extra}  {v.get("source") or v.get("mention", "")}\n')
         f.write('\n=== PHRASES (ce qu\'on entend)\n')
         for ph in C['phrases']: f.write(f'{ph["debut"]:7.2f} -> {ph["fin"]:7.2f}  {ph["texte"]}\n')
     # ---- son : voix (ramenée à -16 LUFS) + son d'origine des scènes (ramené à -17 LUFS)
@@ -111,8 +129,14 @@ def faire_plan():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', D + 'tmp/premix.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.79:attack=3:release=60:level=false',
                     '-ar', '44100', '-ac', '2', D + 'mix.wav'], check=True)
     print(f'son : {lufs(D + "mix.wav"):.1f} LUFS')
+    # logos des médias : détection une fois ici (gardée en cache à côté de chaque vidéo)
+    vus = set()
+    for b in P['blocs']:
+        for v in (b.get('visuels', []) if b['type'] == 'voix' else [b]):
+            if v.get('logo', True) and not v['src'].lower().endswith(IMAGES_EXT) and v['src'] not in vus:
+                vus.add(v['src']); z, _ = logos.zones(chemin(v['src'])); print(f'logo {v["src"]} : {z if z else "aucun"}')
     if TERA and P.get('surcouche'):
-        json.dump(P['surcouche'], open(D + 'tmp/surcouche.json', 'w'), ensure_ascii=False)
+        json.dump(dict(P['surcouche'], sources=sources_du_projet()), open(D + 'tmp/surcouche.json', 'w'), ensure_ascii=False)
         subprocess.run([sys.executable, ICI + '/surcouche.py', D + 'tmp/surcouche.json', D], check=True)
     print(open(D + 'chronologie.txt').read())
     print('PLAN OK -> chronologie.txt, mix.wav')
@@ -121,9 +145,12 @@ def faire_plan():
 # ================================================================ images
 class Lecteur:
     """Lit un fichier vidéo en avançant (rapide), ne recherche que si on recule ou saute loin."""
-    def __init__(s, src, crop):
-        s.cap = cv2.VideoCapture(chemin(src)); s.fps = s.cap.get(cv2.CAP_PROP_FPS) or 25.0
-        s.n = int(s.cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 10 ** 9; s.pos = -1; s.img = None; s.crop = crop
+    def __init__(s, v):
+        src = chemin(v['src']); s.cap = cv2.VideoCapture(src); s.fps = s.cap.get(cv2.CAP_PROP_FPS) or 25.0
+        s.n = int(s.cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 10 ** 9; s.pos = -1; s.img = None; s.crop = v.get('crop')
+        # logos des médias (BFM, Le Parisien…) : détectés automatiquement puis effacés (voir logos.py)
+        s.zones, s.masque = logos.zones(src) if v.get('logo', True) else ([], None)
+        s.zones = list(s.zones) + [list(r) for r in v.get('masquer', [])]
     def image(s, ts):
         i = max(0, min(s.n - 1, int(ts * s.fps)))
         if i != s.pos:
@@ -134,7 +161,7 @@ class Lecteur:
                 if not ok: s.pos = i; break
                 s.pos += 1; s.img = f
             if s.img is None: s.img = np.zeros((1080, 1920, 3), np.uint8)
-            f = cv2.cvtColor(s.img, cv2.COLOR_BGR2RGB)
+            f = cv2.cvtColor(logos.effacer(s.img, s.zones, s.masque) if s.zones else s.img, cv2.COLOR_BGR2RGB)
             if s.crop: y0, y1, x0, x1 = s.crop; f = f[y0:y1, x0:x1]
             s.rgb = f.astype(np.float32)
         return s.rgb
@@ -193,7 +220,7 @@ C = None; LECT = {}
 def lecteur(i):
     if i not in LECT:
         for k in [k for k in LECT if abs(k - i) > 1]: LECT.pop(k).cap.release()
-        LECT[i] = Lecteur(C['plans'][i]['v']['src'], C['plans'][i]['v'].get('crop'))
+        LECT[i] = Lecteur(C['plans'][i]['v'])
     return LECT[i]
 
 
@@ -268,7 +295,7 @@ def morceaux_sous_titres():
 
 
 def preparer_habillage():
-    global HAUT, BAS_ELTS, LOGO, ABO, VIG, GRAIN, ACCROCHE, TITRE_FILM, ST, CTA_T
+    global HAUT, BAS_ELTS, LOGO, ABO, VIG, GRAIN, ACCROCHE, TITRE_FILM, ST, CTA_T, SOURCES
     CTA_T = C['phrases'][-1]['debut'] if C['phrases'] else C['duree'] - 3
     if TERA:
         HAUT = np_img(Image.open(D + 'haut.png')) if os.path.exists(D + 'haut.png') else None
@@ -276,6 +303,11 @@ def preparer_habillage():
             b = np_img(Image.open(D + 'bas.png')); ys = np.where(b[..., 3].max(1) > 8)[0]; y0, y1 = ys.min(), ys.max() + 1
             BAS_ELTS = [(b[a:c].copy(), a) for a, c in zip([y0, 1724, y1], [1724, y1]) if c > a]
         else: BAS_ELTS = []
+        SOURCES = {}
+        for k, nom in enumerate(sources_du_projet()):
+            if os.path.exists(D + f'source_{k}.png'):
+                b = np_img(Image.open(D + f'source_{k}.png')); ys = np.where(b[..., 3].max(1) > 8)[0]
+                if len(ys): SOURCES[nom] = (b[ys.min():ys.max() + 1].copy(), int(ys.min()))
         LOGO = np_img(Image.open(BASE + '/logo_rond.png').convert('RGBA').resize((380, 380), Image.LANCZOS))
         ABO = np_img(texte_img('ABONNE-TOI À TERA 24', 58, contour=6))
     else:
@@ -295,6 +327,21 @@ def titre_bas(f, t):
         p = eout((t + 0.12 - 0.07 * k) / 0.34); q = ein((t - 4.72 - 0.04 * k) / 0.22) if t > 4.72 else 0
         if p <= 0 or q >= 1: continue
         coller_coin(f, im, int(-(1 - p) * (W + 80) - q * (W + 80)), y)
+
+
+def etiquette_source(f, t, p):
+    """« SOURCE : BFMTV » à l'endroit du titre, une fois le titre parti (t > 5 s).
+    Glisse depuis la gauche quand le média change, reste en place tant que c'est le même média."""
+    if t < 5.0 or t > CTA_T: return
+    nom = source_de(p['v'])
+    if nom not in SOURCES: return
+    debut = p['a']
+    for q in reversed([q for q in C['plans'] if q['a'] < p['a']]):     # même média juste avant : pas de nouvelle entrée
+        if source_de(q['v']) != nom: break
+        debut = q['a']
+    im, y = SOURCES[nom]
+    q = eout((t - max(5.0, debut)) / 0.3) * (1 - ein((t - (CTA_T - 0.25)) / 0.25))
+    if q > 0: coller_coin(f, im, int(-(1 - q) * 560), y)
 
 
 _st_cache = {}
@@ -317,8 +364,8 @@ def image(n):
         g = f.mean(2, keepdims=True); f = (g + (f - g) * 0.88) * 0.96
         f = f * VIG + cv2.resize(GRAIN[n % 6], (W, H))[..., None]
         if HAUT is not None: coller_coin(f, HAUT, 0, 0)
-        if v.get('mention'): m = mention(v['mention']); coller_coin(f, m, W - 50 - m.shape[1], 238, 0.92)
         titre_bas(f, t)
+        etiquette_source(f, t, p)
         if SOUS_TITRES and t > 5.0: sous_titre(f, t, 1500)
         if t > CTA_T:
             q = clamp((t - CTA_T) / 0.8); f *= (1 - 0.45 * q)

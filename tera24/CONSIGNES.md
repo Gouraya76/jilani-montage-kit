@@ -40,10 +40,13 @@ Format de `projet.json` : voir l'en-tête de `montage.py` et les deux exemples p
 - `crop: [y0, y1, x0, x1]` (en pixels de la vidéo source) sert à **couper les sous‑titres incrustés et bandeaux** des autres chaînes. Repère leur position sur une image extraite :
   `ffmpeg -ss 12 -i ext/ID.mp4 -frames:v 1 $J/f.jpg` puis Read (la planche donne la largeur/hauteur).
 - Un extrait doit durer au moins ~70 % du temps où il est affiché (sinon il est ralenti).
+- **Logos des médias** (BFM, Le Parisien, Brut, NO COMMENT…) : effacés **automatiquement** (détection dans le haut de l'image, `plan` affiche `logo ext/ID.mp4 : [zones]`).
+  Pour vérifier un extrait : `python3 logos.py $J/ext/ID.mp4` puis Read de `$J/ext/ID_sans_logo.jpg` (gauche = avant, droite = après).
+  Logo oublié (en bas, au milieu…) → ajoute au visuel `"masquer": [[x0, y0, x1, y1]]` (pixels de la vidéo source). Effacement gênant → `"logo": false`.
 
 ### Contrôle qualité (OBLIGATOIRE, au moins 5 minutes)
 1. Lis `qa/rapport.txt` en entier : texte entendu vs prévu (≥ 95 %), mots douteux, débit, silences, volume (-14 LUFS), crête, écrans noirs, images figées, niveaux voix/scènes.
-2. Ouvre **toutes** les `qa/planche_*.jpg` (Read) : cadrage, sous‑titres d'autres chaînes visibles ?, mention de source présente, image qui correspond à la phrase dite à ce moment (le rapport liste ce qu'on voit pendant chaque phrase), titre lisible, rien de coupé, CTA final.
+2. Ouvre **toutes** les `qa/planche_*.jpg` (Read) : cadrage, sous‑titres d'autres chaînes visibles ?, **aucun logo de média restant** (sinon `masquer`), étiquette « SOURCE : … » en bas après 5 s (TERA 24) ou mention de source (MIKAGE), image qui correspond à la phrase dite à ce moment (le rapport liste ce qu'on voit pendant chaque phrase), titre lisible, rien de coupé, CTA final.
 3. Débit hors 175-195 mots/min → ajoute `"tempo": 0.96` (plus lent) ou `1.03` (plus rapide) dans projet.json et relance `voix.py` (pas de nouvel appel Fish).
    Noms étrangers : écris‑les comme ils se prononcent en français (« Djaki Liang » pour Jacky Liang) et vérifie avec `voix.py ecouter`.
 4. Un mot mal prononcé ou mal compris → réécris la phrase (chiffres en lettres, sigles avec points : « C.H.U. », évite les mots ambigus), puis `python3 voix.py $J N` (N = numéro de phrase), `plan`, `rendu`, `qa.py` à nouveau.
@@ -82,7 +85,9 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
    - Avant‑dernière phrase : une question au public. Dernière phrase exactement : « Donnez votre avis en commentaire, et abonnez-vous à TERA 24. »
 6. `surcouche` (MAJUSCULES, courts) : `ville` (« NEW YORK, ÉTATS-UNIS »), `date` (« 8 DÉCEMBRE 2026 »), `etiquette` (« TERRIBLE DRAME À … »),
    `l1_noir` (contexte, finit par « : »), `l1_rouge` (le fait choc, finit par « ! »), `l2_blanc` (détail, finit par « : »), `l2_rouge` (conséquence, finit par « ! »).
-7. Chaque visuel a une `mention` : « IMAGES : BFMTV », « IMAGES : LE PARISIEN », « IMAGES : EURONEWS »…
+7. Chaque visuel (et chaque bloc `scene`) a un champ `source` : « BFMTV », « LE PARISIEN », « EURONEWS », « BRUT »…
+   Il s'affiche **« SOURCE : BFMTV »** en bas, à la place du titre, une fois le titre parti (après 5 s), et change avec chaque média.
+   Le logo du média est retiré automatiquement de l'image (voir §1). Photo : `"source": "AUTEUR / CC BY-SA 4.0"`.
 8. Description TikTok : 1 phrase + question + `#tera24 #actualite #faitdivers #france #news` (+ 2-3 hashtags du sujet).
 
 Exemple réel (`/workspace/test_ny`, New York, 76 s) :
@@ -93,10 +98,10 @@ Exemple réel (`/workspace/test_ny`, New York, 76 s) :
    "l2_blanc": "UN SUSPECT AVAIT 12 ANS AU MOMENT DES FAITS :", "l2_rouge": "L'AMÉRIQUE SOUS LE CHOC !"},
  "blocs": [
   {"type": "voix", "phrases": ["Un terrible drame à New York."],
-   "visuels": [{"src": "ext/xc3gos2.mp4", "debut": 50.5, "fin": 55.5, "mention": "IMAGES : EURONEWS"}]},
+   "visuels": [{"src": "ext/xc3gos2.mp4", "debut": 50.5, "fin": 55.5, "source": "EURONEWS"}]},
   {"type": "voix", "phrases": ["Transporté à l'hôpital, Jacky Liang est plongé dans le coma.", "Il meurt le quatre décembre, neuf jours après l'agression."],
-   "visuels": [{"src": "ext/xc3d2je.mp4", "debut": 8.0, "fin": 11.8, "crop": [0, 756, 0, 608], "mention": "IMAGES : BFMTV"},
-               {"src": "ext/xc3d2je.mp4", "debut": 61.0, "fin": 63.9, "crop": [0, 756, 0, 608], "mention": "IMAGES : BFMTV"}]}
+   "visuels": [{"src": "ext/xc3d2je.mp4", "debut": 8.0, "fin": 11.8, "crop": [0, 756, 0, 608], "source": "BFMTV"},
+               {"src": "ext/xc3d2je.mp4", "debut": 61.0, "fin": 63.9, "crop": [0, 756, 0, 608], "source": "BFMTV"}]}
  ]}
 ```
 

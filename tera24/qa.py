@@ -127,5 +127,5 @@ for ph in C['phrases']:
     dire(f'  {ph["debut"]:6.1f}s « {ph["texte"][:90]} »\n          -> {" | ".join(vus)}')
 dire()
 dire('=== VERDICT : ' + ('OK, aucune alerte automatique' if not ALERTES else f'{len(ALERTES)} ALERTE(S) : ' + ' ; '.join(ALERTES)))
-dire('Regarde maintenant les planches qa/planche_*.jpg avec l\'outil Read (cadrage, textes coupés, mentions, image qui correspond à la phrase).')
+dire('Regarde maintenant les planches qa/planche_*.jpg avec l\'outil Read (cadrage, textes coupés, logos de médias restants, SOURCE/mentions, image qui correspond à la phrase).')
 open(Q + 'rapport.txt', 'w').write('\n'.join(L))
