@@ -6,6 +6,8 @@
     python3 sources.py chercher "mots clés" [HEURES]    -> recherche d'info sur un sujet précis (toutes chaînes d'info connues)
     python3 sources.py films [page] [visited|recent]    -> extraits officiels de films/séries (AlloCiné « EXTRAIT »), les plus vus ou les plus récents
     python3 sources.py film "titre du film"             -> extraits + bande-annonce d'un film précis
+    python3 sources.py tendances [HEURES=48] [@compte]  -> TERA 24 : sujets qui cartonnent sur le TikTok de Brut (vues, j'aime, commentaires, partages)
+                                                           classés par vues par heure : idées de sujets (refaire l'actu, pas reposter leur vidéo)
     python3 sources.py telecharger ID_OU_ADRESSE DOSSIER -> DOSSIER/ID.mp4 + DOSSIER/ID_planche.jpg (1 image / s, numérotée)
     python3 sources.py transcrire FICHIER [debut fin]   -> dialogues minutés d'un extrait (Whisper) ; passage ≤ 20 s : mot par mot (pour couper juste)
 
@@ -117,6 +119,21 @@ if __name__ == '__main__':
     elif a == 'film':
         vs = api({'owners': ALLOCINE, 'search': sys.argv[2], 'sort': 'relevance', 'limit': 40})
         afficher(vs)
+    elif a == 'tendances':           # python3 sources.py tendances [HEURES] [@compte] -> ce qui fait des vues sur TikTok (Brut par défaut)
+        hrs = float(sys.argv[2]) if len(sys.argv) > 2 else 48
+        cpt = sys.argv[3].lstrip('@') if len(sys.argv) > 3 else 'brutofficiel'
+        out = subprocess.run(['yt-dlp', '--flat-playlist', '-J', '--playlist-end', '80', f'https://www.tiktok.com/@{cpt}'],
+                             capture_output=True, text=True, timeout=300).stdout
+        maint = time.time(); lst = []
+        for v in (json.loads(out).get('entries', []) if out.strip() else []):
+            ts = v.get('timestamp') or 0; age = (maint - ts) / 3600
+            if not ts or age > hrs: continue
+            vu = v.get('view_count') or 0
+            lst.append((vu / max(age, 1), vu, v.get('like_count') or 0, v.get('comment_count') or 0, v.get('repost_count') or 0, age, v.get('duration'),
+                        (v.get('description') or v.get('title') or '').replace('\n', ' ')[:160], v.get('id')))
+        if not lst: print('rien trouvé (TikTok a peut-être bloqué la lecture : réessayer, ou faire une recherche web « Brut » + sujet)')
+        for r in sorted(lst, reverse=True)[:25]:
+            print(f"{r[1]/1e3:>7.0f} k vues ({r[0]/1e3:.0f} k/h) · {r[2]/1e3:.0f} k j'aime · {r[3]} com · {r[4]} partages · il y a {r[5]:.0f} h · {r[6]} s\n    {r[7]}\n    https://www.tiktok.com/@{cpt}/video/{r[8]}")
     elif a == 'telecharger': telecharger(sys.argv[2], sys.argv[3])
     elif a == 'transcrire':          # python3 sources.py transcrire FICHIER [debut fin] -> dialogues minutés (pour comprendre une scène)
         from faster_whisper import WhisperModel

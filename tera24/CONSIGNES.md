@@ -81,6 +81,18 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
    - Pour un sujet précis : `python3 sources.py chercher "mots clés" 48` (les autres vidéos du même sujet, même plus anciennes, peuvent servir d'images).
    - **Thèmes** : faits divers choquants en France (meurtres, drames, agressions, accidents mortels, disparitions, enfants victimes, affaires judiciaires),
      et grands sujets choc à l'étranger qui font réagir : **les ravages de la drogue partout dans le monde (fentanyl aux États‑Unis, crack, cartels, overdoses, trafics, règlements de comptes, quartiers dévastés…)**, violences, catastrophes, faits divers marquants.
+   - **1 ou 2 vidéos sur 5 par jour : sujets « qui cartonnent » (modèle Brut, demande de Jilani du 10/12/2026).** `python3 sources.py tendances 48`
+     liste les vidéos TikTok de Brut (@brutofficiel) des dernières 48 h, classées par vues par heure. Choisis le meilleur sujet encore frais et pas déjà traité,
+     et **refais l'actu à la façon TERA 24** (tes propres extraits Dailymotion/agences, faits vérifiés, ta voix) : ne jamais reposter ni recopier la vidéo de Brut.
+     Ce qui marche chez Brut (analyse de 120 vidéos du 3 au 10/12/2026, médiane 166 k vues) :
+     · **affaire « dernière minute » autour d'une personne connue** (procès, gifle, scandale : 4,4 M et 1,3 M vues) ;
+     · **insolite court et choquant** (un joueur expulsé pour avoir tiré sur un rat : 2,4 M en 16 s ; une détenue évadée en échangeant ses habits avec sa fille : 0,9 M) ;
+     · **injustice qui révolte / « ça pourrait m'arriver »** (une femme morte en attendant le SAMU 1 h 14, des avions qui abîment les toits, un chef tué dans le métro de New York) ;
+     · **scandale d'influenceur ou de célébrité** (cagnottes détournées : 1,4 M) ;
+     · **mystère qui revient** (reprise des recherches du MH370) ; **criminel célèbre** (mort d'un tueur en série) ; **cartels / évasion spectaculaire** ;
+     · **sujet de société qui fait débattre** les 18-30 ans (2,2 M vues, 59 k partages).
+     Ce qui fait les vues : un nom ou un détail fort dès la 1re phrase, une émotion (colère, choc, « c'est pas possible »), un sujet compris en 3 secondes, une question qui divise à la fin.
+     Pour ces sujets, la 1re phrase peut être une accroche forte au lieu de « Un terrible drame à … » si ce n'est pas un drame (ex. « Scandale en Arabie saoudite. »).
    - **Plan B — fait divers marquant plus ancien** : si rien de fort et d'inédit n'est sorti depuis ~24 h (ou déjà traité dans l'historique), reprends une affaire
      ancienne marquante et choquante (archives Dailymotion : `python3 sources.py chercher "mots clés" 87600`, toutes dates). Raconte‑la avec le même ton
      d'actu (« Un terrible drame à … »), mais **sans jamais faire croire qu'elle vient d'arriver** : la vraie date est **dite dans la voix** (« En mars 2023… »),
