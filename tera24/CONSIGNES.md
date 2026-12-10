@@ -79,6 +79,13 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
    - Vérifie aussi avec la recherche web « fait divers » / « drame » + date du jour (ce qui s'est passé **dans la nuit** et ce matin) : un sujet très récent couvert par les sites d'info compte, même si les vidéos arrivent un peu plus tard.
    - Le sujet doit **choquer et donner envie de savoir / de commenter** : meurtre, assassinat, accident mortel, agression, disparition, incendie mortel, drame familial, enfant victime, affaire judiciaire choc… ; à défaut, la plus grosse actu choc du jour.
    - Pour un sujet précis : `python3 sources.py chercher "mots clés" 48` (les autres vidéos du même sujet, même plus anciennes, peuvent servir d'images).
+   - **Thèmes** : faits divers choquants en France (meurtres, drames, agressions, accidents mortels, disparitions, enfants victimes, affaires judiciaires),
+     et grands sujets choc à l'étranger qui font réagir : **drogue aux États‑Unis (fentanyl, rues transformées en mouroir, cartels)**, violences, catastrophes, faits divers marquants.
+   - **Plan B — fait divers marquant plus ancien** : si rien de fort et d'inédit n'est sorti depuis ~24 h (ou déjà traité dans l'historique), reprends une affaire
+     ancienne marquante et choquante (archives Dailymotion : `python3 sources.py chercher "mots clés" 87600`, toutes dates). Raconte‑la avec le même ton
+     d'actu (« Un terrible drame à … »), mais **sans jamais faire croire qu'elle vient d'arriver** : la vraie date est dite dans la voix (« En mars 2023… »)
+     et écrite dans la surcouche (`date`), pas de « ce matin / hier / cette nuit ». Si l'affaire a des suites récentes (procès, verdict, anniversaire, nouveau
+     témoignage), commence par elles : c'est le meilleur angle. TikTok : pas de « BREAKING » ni de date du jour pour une affaire ancienne.
    Évite la politique pure, la météo, les plateaux de débat. Il faut **au moins 2 vidéos** de reportage utilisables (des images, pas seulement un plateau).
 3. Vérifie les faits avec la recherche web (au moins 2 sources) : âge, lieu, date, bilan, suites judiciaires.
 4. `python3 sources.py telecharger ID $J/ext` pour 2 à 4 vidéos ; lis leurs planches ; note les bons moments (secondes) et où sont les sous‑titres incrustés (→ `crop`).
