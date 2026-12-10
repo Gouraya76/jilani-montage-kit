@@ -80,7 +80,7 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
    - Le sujet doit **choquer et donner envie de savoir / de commenter** : meurtre, assassinat, accident mortel, agression, disparition, incendie mortel, drame familial, enfant victime, affaire judiciaire choc… ; à défaut, la plus grosse actu choc du jour.
    - Pour un sujet précis : `python3 sources.py chercher "mots clés" 48` (les autres vidéos du même sujet, même plus anciennes, peuvent servir d'images).
    - **Thèmes** : faits divers choquants en France (meurtres, drames, agressions, accidents mortels, disparitions, enfants victimes, affaires judiciaires),
-     et grands sujets choc à l'étranger qui font réagir : **drogue aux États‑Unis (fentanyl, rues transformées en mouroir, cartels)**, violences, catastrophes, faits divers marquants.
+     et grands sujets choc à l'étranger qui font réagir : **les ravages de la drogue partout dans le monde (fentanyl aux États‑Unis, crack, cartels, overdoses, trafics, règlements de comptes, quartiers dévastés…)**, violences, catastrophes, faits divers marquants.
    - **Plan B — fait divers marquant plus ancien** : si rien de fort et d'inédit n'est sorti depuis ~24 h (ou déjà traité dans l'historique), reprends une affaire
      ancienne marquante et choquante (archives Dailymotion : `python3 sources.py chercher "mots clés" 87600`, toutes dates). Raconte‑la avec le même ton
      d'actu (« Un terrible drame à … »), mais **sans jamais faire croire qu'elle vient d'arriver** : la vraie date est dite dans la voix (« En mars 2023… »)
