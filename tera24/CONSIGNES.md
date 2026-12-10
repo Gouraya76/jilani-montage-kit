@@ -83,9 +83,10 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
      et grands sujets choc à l'étranger qui font réagir : **les ravages de la drogue partout dans le monde (fentanyl aux États‑Unis, crack, cartels, overdoses, trafics, règlements de comptes, quartiers dévastés…)**, violences, catastrophes, faits divers marquants.
    - **Plan B — fait divers marquant plus ancien** : si rien de fort et d'inédit n'est sorti depuis ~24 h (ou déjà traité dans l'historique), reprends une affaire
      ancienne marquante et choquante (archives Dailymotion : `python3 sources.py chercher "mots clés" 87600`, toutes dates). Raconte‑la avec le même ton
-     d'actu (« Un terrible drame à … »), mais **sans jamais faire croire qu'elle vient d'arriver** : la vraie date est dite dans la voix (« En mars 2023… »)
-     et écrite dans la surcouche (`date`), pas de « ce matin / hier / cette nuit ». Si l'affaire a des suites récentes (procès, verdict, anniversaire, nouveau
-     témoignage), commence par elles : c'est le meilleur angle. TikTok : pas de « BREAKING » ni de date du jour pour une affaire ancienne.
+     d'actu (« Un terrible drame à … »), mais **sans jamais faire croire qu'elle vient d'arriver** : la vraie date est **dite dans la voix** (« En mars 2023… »),
+     pas de « ce matin / hier / cette nuit ». Si l'affaire a des suites récentes (procès, verdict, anniversaire, nouveau
+     témoignage), commence par elles : c'est le meilleur angle. TikTok : pas de « BREAKING » pour une affaire ancienne.
+   - La `date` de la surcouche (en haut à gauche, à côté de la ville) = **toujours la date du jour où la vidéo est faite**, même pour une affaire ancienne.
    Évite la politique pure, la météo, les plateaux de débat. Il faut **au moins 2 vidéos** de reportage utilisables (des images, pas seulement un plateau).
 3. Vérifie les faits avec la recherche web (au moins 2 sources) : âge, lieu, date, bilan, suites judiciaires.
 4. `python3 sources.py telecharger ID $J/ext` pour 2 à 4 vidéos ; lis leurs planches ; note les bons moments (secondes) et où sont les sous‑titres incrustés (→ `crop`).
@@ -93,7 +94,7 @@ En cas d'échec : dis clairement ce qui bloque et ce qu'il faut faire.
    - 1re phrase : « Un terrible drame à <ville>. » (si ce n'est pas un drame : une accroche forte équivalente).
    - Faits dans l'ordre, chiffres écrits en lettres, conditionnel pour le non‑confirmé, citer la source pour une info exclusive (« selon Le Parisien… »).
    - Avant‑dernière phrase : une question au public. Dernière phrase exactement : « Donnez votre avis en commentaire, et abonnez-vous à TERA 24. »
-6. `surcouche` (MAJUSCULES, courts) : `ville` (« NEW YORK, ÉTATS-UNIS »), `date` (« 8 DÉCEMBRE 2026 »), `etiquette` (« TERRIBLE DRAME À … »),
+6. `surcouche` (MAJUSCULES, courts) : `ville` (« NEW YORK, ÉTATS-UNIS »), `date` (date du jour de la vidéo, « 8 DÉCEMBRE 2026 »), `etiquette` (« TERRIBLE DRAME À … »),
    `l1_noir` (contexte, finit par « : »), `l1_rouge` (le fait choc, finit par « ! »), `l2_blanc` (détail, finit par « : »), `l2_rouge` (conséquence, finit par « ! »).
 7. Chaque visuel (et chaque bloc `scene`) a un champ `source` : « BFMTV », « LE PARISIEN », « EURONEWS », « BRUT »…
    Il s'affiche **« SOURCE : BFMTV »** en bas, à la place du titre, une fois le titre parti (après 5 s), et change avec chaque média.
