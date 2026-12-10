@@ -150,7 +150,7 @@ class Lecteur:
         s.n = int(s.cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 10 ** 9; s.pos = -1; s.img = None; s.crop = v.get('crop')
         # logos des médias (BFM, Le Parisien…) : détectés automatiquement puis effacés (voir logos.py)
         s.zones, s.masque = logos.zones(src) if v.get('logo', True) else ([], None)
-        s.zones = list(s.zones) + [list(r) for r in v.get('masquer', [])]
+        s.masquer = [list(r) for r in v.get('masquer', [])]   # rectangles du projet : toujours effacés en entier
     def image(s, ts):
         i = max(0, min(s.n - 1, int(ts * s.fps)))
         if i != s.pos:
@@ -161,7 +161,9 @@ class Lecteur:
                 if not ok: s.pos = i; break
                 s.pos += 1; s.img = f
             if s.img is None: s.img = np.zeros((1080, 1920, 3), np.uint8)
-            f = cv2.cvtColor(logos.effacer(s.img, s.zones, s.masque) if s.zones else s.img, cv2.COLOR_BGR2RGB)
+            f = logos.effacer(s.img, s.zones, s.masque) if s.zones else s.img
+            if s.masquer: f = logos.effacer(f, s.masquer)
+            f = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
             if s.crop: y0, y1, x0, x1 = s.crop; f = f[y0:y1, x0:x1]
             s.rgb = f.astype(np.float32)
         return s.rgb
