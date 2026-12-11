@@ -130,6 +130,38 @@ Exemple réel (`/workspace/test_ny`, New York, 76 s) :
 
 ---
 
+## 2 bis. TERA 24 — méthode « robot PC » (passages de 13 h et de 15 h uniquement)
+Ces 2 vidéos reprennent la façon de travailler de l'ancien robot du PC de Jilani (TERA24-auto, arrêté le 11/12/2026).
+Tout le reste de la partie 2 s'applique quand même (accroche, 70 s minimum, phrase de fin, voix « frances 1 », logos effacés + « SOURCE : … »,
+date du jour en surcouche, contrôle qualité complet, publication Metricool). En plus, ou à la place :
+- **Il y a toujours une solution : le passage DOIT finir par une vidéo publiée.** Un sujet bloque → le suivant (au moins 6 sujets essayés).
+  Un outil échoue → une autre méthode, une autre source, un autre extrait. Seule une vidéo vraiment cassée n'est pas publiée : corrige-la ou change de sujet.
+- **Sujet (actu de moins de 24 h, au plus 48 h)**, chercher dans cet ordre jusqu'à trouver :
+  1. fait divers ou drame en France, moins de 24 h ;
+  2. grosse actu française du jour (société, police, justice, météo extrême, sport qui déborde) ;
+  3. actu du monde du jour avec des images fortes (catastrophe, conflit, scène choc, insolite) ;
+  4. sujet insolite ou viral de moins de 48 h ;
+  5. la suite d'une affaire en cours (nouvel élément du jour).
+  Sources de recherche : franceinfo, TF1 Info, BFM TV, CNews, RMC, Europe 1, RTL, Le Parisien, 20 Minutes, Ouest-France, Brut, Google Actualités,
+  et les comptes d'actu sur TikTok, X, Instagram, YouTube. Sujets qui marchent : drames, faits divers, bavures, interventions de police,
+  accidents spectaculaires, insolite ou choquant qui fait réagir. France d'abord, monde si c'est très fort.
+  Garde le sujet seulement s'il existe de **vraies images** de l'événement.
+- **Images, dans cet ordre :**
+  1. d'abord la **vidéo d'origine** (le compte TikTok, X ou Instagram de la personne qui a filmé) : `python3 sources.py telecharger "LIEN" $J/ext`.
+     `"source": "@pseudo"` de cette personne ;
+  2. sinon la copie d'un média qui a repris une vidéo amateur (logo et bandeaux effacés) : `"source"` = la source citée par ce média (« @pseudo », « IMAGES RÉSEAUX SOCIAUX ») ;
+  3. sinon le reportage du média (Dailymotion / YouTube) : `"source": "BFMTV"`… comme d'habitude ;
+  4. en plus : photos du lieu, des personnes publiques, cartes (avec leur crédit).
+  Cherche avec le lieu, la date, les mots-clés en français et en anglais. Jamais d'image hors sujet.
+- **Faits** : au moins 1 média reconnu confirme ; conditionnel sinon ; suspect « présumé », jamais coupable. **Aucun nom de mineur.**
+  **Aucune image de corps, de sang ou de blessure grave** (TikTok bannit).
+- **Son** : on entend toujours clairement la voix off. Quand une vraie personne dit une phrase forte dans l'extrait, la voix off se tait
+  et on l'entend seule (bloc `scene`), jamais les deux en même temps.
+- Un plan change toutes les 2 à 4 s, calé sur les mots ; les vraies images d'abord, les photos ensuite.
+- Ne jamais citer le nom d'un autre média ou compte dans la voix (le crédit s'affiche seulement à l'écran).
+- Description TikTok : 1 phrase d'accroche + lieu + question + `#actu #info #faitsdivers #tera24 #france` (+ 1 ou 2 hashtags du sujet).
+- Vérifie avec `getScheduledPosts` qu'aucune autre vidéo TERA 24 n'est prévue à moins d'1 h ; sinon programme la tienne 1 h après elle.
+
 ## 3. MIKAGE FILM — scènes de films (TikTok `mikage_film`)
 **Avant tout** : `getBrandSettings`. Si aucune marque n'a `tiktokData = mikage_film`, **ne fabrique rien** : termine avec
 « ⚠️ mikage_film n'est pas encore connecté à Metricool : ajoute-le (Metricool → nouvelle marque → connecter TikTok mikage_film). »
