@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#04030c}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+canvas{position:absolute;left:0;top:0}
+#ui{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.glass{background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(17,12,48,.62));border:1.5px solid rgba(168,85,247,.6);border-radius:22px;box-shadow:0 0 28px rgba(139,92,246,.35),inset 0 0 26px rgba(139,92,246,.16);backdrop-filter:blur(6px)}
+.glass.cy{border-color:rgba(34,211,238,.6);box-shadow:0 0 28px rgba(34,211,238,.28),inset 0 0 26px rgba(34,211,238,.12)}
+.glass.gr{border-color:rgba(74,222,128,.75);box-shadow:0 0 34px rgba(74,222,128,.4),inset 0 0 26px rgba(74,222,128,.15);background:linear-gradient(135deg,rgba(22,101,52,.35),rgba(6,20,16,.75))}
+.orb{font-family:Orbitron,sans-serif}
+.grad{background:linear-gradient(180deg,#ffffff 10%,#d8b4fe 55%,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gradc{background:linear-gradient(90deg,#e9d5ff,#a78bfa 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr{display:flex;gap:22px;align-items:center}
+.hdr .num{font-family:Orbitron;font-weight:700;font-size:28px;width:70px;height:70px;display:flex;align-items:center;justify-content:center;border-radius:18px;border:1.5px solid rgba(168,85,247,.8);background:rgba(88,28,135,.35);box-shadow:0 0 22px rgba(168,85,247,.5);color:#f5d0fe}
+.hdr .htitle{font-family:Orbitron;font-weight:800;font-size:44px;letter-spacing:3px}
+.hdr .hsub{font-size:24px;color:#c4b5fd;margin-top:4px;font-weight:500}
+.ibox{display:flex;align-items:center;justify-content:center;border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(192,132,252,.45),rgba(76,29,149,.25));border:1.5px solid rgba(192,132,252,.7);box-shadow:0 0 22px rgba(168,85,247,.55)}
+.ibox svg{filter:drop-shadow(0 0 6px rgba(232,121,249,.9))}
+.chip{display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:26px}
+.cap{position:absolute;left:0;right:0;top:968px;text-align:center;font-weight:800;font-size:40px;letter-spacing:.3px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 24px rgba(0,0,0,.9),0 0 3px #000}
+.cap b{color:#e879f9;font-weight:900}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.bar{position:absolute;bottom:0;border-radius:4px}
+</style></head>
+<body>
+<div id="cam">
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div id="ui"></div>
+</div>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="icons.js"></script>
+<script src="cues.js"></script>
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+</body></html>
