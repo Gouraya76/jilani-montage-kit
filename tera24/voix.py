@@ -10,6 +10,7 @@ Les phrases sont numérotées dans l'ordre où elles apparaissent dans les blocs
 import json, os, subprocess, sys, time, urllib.error, urllib.request
 
 VOIX_DEFAUT = '966a09df9c194c04818dbb9bf27e6ae0'   # voix « frances 1 » choisie par le propriétaire
+VOIX_COMPTE = {'c1news': 'f4dd1fa4d97b41068a795a2619ecd437'}   # C1 NEWS : voix envoyée par Jilani le 13/12/2026
 
 
 def tts(texte, voix, sortie):
@@ -61,7 +62,7 @@ if __name__ == '__main__':
         tts('Test.', VOIX_DEFAUT, d); print('CLÉ OK'); sys.exit()
     D = sys.argv[1].rstrip('/') + '/'
     P = json.load(open(D + 'projet.json'))
-    voix, tempo = P.get('voix_id', VOIX_DEFAUT), P.get('tempo', 1.0)
+    voix, tempo = P.get('voix_id', VOIX_COMPTE.get(P.get('compte'), VOIX_DEFAUT)), P.get('tempo', 1.0)
     os.makedirs(D + 'voix', exist_ok=True)
     S = phrases(P)
     refaire = {int(x) for x in sys.argv[2:]}

@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 D = sys.argv[1].rstrip('/') + '/'
 V = D + 'montage.mp4'; Q = D + 'qa/'; os.makedirs(Q, exist_ok=True)
 P = json.load(open(D + 'projet.json')); C = json.load(open(D + 'chronologie.json'))
-TERA = P.get('compte', 'tera24') == 'tera24'
+TERA = P.get('compte', 'tera24') in ('tera24', 'c1news')
 L, ALERTES = [], []
 def dire(s=''): L.append(s); print(s, flush=True)
 def alerte(s): ALERTES.append(s); dire('  !!! ' + s)
@@ -41,7 +41,7 @@ def jetons(texte):
 
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', V], capture_output=True, text=True).stdout)
 dire(f'=== DURÉE : {dur:.1f} s (prévu {C["duree"]:.1f} s)')
-if TERA and dur < 70: alerte('moins de 70 s (minimum TERA 24)')
+if TERA and dur < 70: alerte('moins de 70 s (minimum actu TERA 24 / C1 NEWS)')
 if abs(dur - C['duree']) > 0.5: alerte('durée différente de la chronologie')
 
 # ---------------------------------------------------------------- volume

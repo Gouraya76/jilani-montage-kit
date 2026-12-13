@@ -6,7 +6,7 @@
 
 projet.json (voir CONSIGNES.md pour un exemple complet) :
 {
-  "compte": "tera24" | "mikage",
+  "compte": "tera24" | "c1news" | "mikage",   (c1news = même style actu que tera24, surcouche C1 NEWS)
   "surcouche": {...}                      (tera24 : textes du modèle, voir surcouche.py)
   "accroche": "IL N'AURAIT JAMAIS DÛ OUVRIR CETTE PORTE",   (mikage : gros texte en haut, permanent)
   "titre_film": "INCEPTION (2010)",                          (mikage : sous l'image)
@@ -34,7 +34,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 D = sys.argv[1].rstrip('/') + '/'
 P = json.load(open(D + 'projet.json'))
 COMPTE = P.get('compte', 'tera24')
-TERA = COMPTE == 'tera24'
+TERA = COMPTE in ('tera24', 'c1news')     # comptes d'actu (même fabrication)
+C1 = COMPTE == 'c1news'
 SOUS_TITRES = P.get('sous_titres', not TERA)
 FONDU = 0.5
 PAUSE, PAUSE_BLOC, ENTREE, QUEUE = 0.38, 0.2, 0.25, 0.35
@@ -137,7 +138,7 @@ def faire_plan():
                 vus.add(v['src']); z, _ = logos.zones(chemin(v['src'])); print(f'logo {v["src"]} : {z if z else "aucun"}')
     if TERA and P.get('surcouche'):
         json.dump(dict(P['surcouche'], sources=sources_du_projet()), open(D + 'tmp/surcouche.json', 'w'), ensure_ascii=False)
-        subprocess.run([sys.executable, ICI + '/surcouche.py', D + 'tmp/surcouche.json', D], check=True)
+        subprocess.run([sys.executable, ICI + ('/surcouche_c1news.py' if C1 else '/surcouche.py'), D + 'tmp/surcouche.json', D], check=True)
     print(open(D + 'chronologie.txt').read())
     print('PLAN OK -> chronologie.txt, mix.wav')
 
@@ -303,15 +304,21 @@ def preparer_habillage():
         HAUT = np_img(Image.open(D + 'haut.png')) if os.path.exists(D + 'haut.png') else None
         if os.path.exists(D + 'bas.png'):
             b = np_img(Image.open(D + 'bas.png')); ys = np.where(b[..., 3].max(1) > 8)[0]; y0, y1 = ys.min(), ys.max() + 1
-            BAS_ELTS = [(b[a:c].copy(), a) for a, c in zip([y0, 1724, y1], [1724, y1]) if c > a]
+            COUPE = 1393 if C1 else 1724     # étiquette puis titre, qui entrent l'un après l'autre
+            BAS_ELTS = [(b[a:c].copy(), a) for a, c in zip([y0, COUPE, y1], [COUPE, y1]) if c > a]
         else: BAS_ELTS = []
         SOURCES = {}
         for k, nom in enumerate(sources_du_projet()):
             if os.path.exists(D + f'source_{k}.png'):
                 b = np_img(Image.open(D + f'source_{k}.png')); ys = np.where(b[..., 3].max(1) > 8)[0]
                 if len(ys): SOURCES[nom] = (b[ys.min():ys.max() + 1].copy(), int(ys.min()))
-        LOGO = np_img(Image.open(BASE + '/logo_rond.png').convert('RGBA').resize((380, 380), Image.LANCZOS))
-        ABO = np_img(texte_img('ABONNE-TOI À TERA 24', 58, contour=6))
+        if C1:
+            lg = Image.open(BASE + '/c1news_logo.png').convert('RGBA')
+            LOGO = np_img(lg.resize((520, round(lg.height * 520 / lg.width)), Image.LANCZOS))
+            ABO = np_img(texte_img('ABONNE-TOI À C1 NEWS', 58, contour=6))
+        else:
+            LOGO = np_img(Image.open(BASE + '/logo_rond.png').convert('RGBA').resize((380, 380), Image.LANCZOS))
+            ABO = np_img(texte_img('ABONNE-TOI À TERA 24', 58, contour=6))
     else:
         ACCROCHE = bloc_texte(P['accroche'].upper(), 70) if P.get('accroche') else None
         TITRE_FILM = np_img(pastille(P['titre_film'].upper(), 40, (255, 214, 64), (10, 10, 12))) if P.get('titre_film') else None

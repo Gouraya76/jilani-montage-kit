@@ -1,4 +1,4 @@
-# Vidéos automatiques TERA 24 (actu) et MIKAGE FILM (films)
+# Vidéos automatiques TERA 24 et C1 NEWS (actu) et MIKAGE FILM (films)
 
 Ces consignes sont suivies par une session Claude Code lancée automatiquement (tâche planifiée),
 **sans personne derrière l'écran**. Ne pose aucune question : décide, fabrique, contrôle, publie, puis résume.
@@ -161,6 +161,22 @@ date du jour en surcouche, contrôle qualité complet, publication Metricool). E
 - Ne jamais citer le nom d'un autre média ou compte dans la voix (le crédit s'affiche seulement à l'écran).
 - Description TikTok : 1 phrase d'accroche + lieu + question + `#actu #info #faitsdivers #tera24 #france` (+ 1 ou 2 hashtags du sujet).
 - Vérifie avec `getScheduledPosts` qu'aucune autre vidéo TERA 24 n'est prévue à moins d'1 h ; sinon programme la tienne 1 h après elle.
+
+## 2 ter. C1 NEWS — 2e compte d'actualité (Metricool : marque « C1 News », blogId 8836900)
+**Exactement comme TERA 24** (parties 1, 2 et 2 bis, mêmes règles VEILLE / SOURCES / ORIGINALITÉ de la tâche), avec ces seules différences :
+- `projet.json` : `"compte": "c1news"`. Le moteur prend alors la **surcouche C1 NEWS** (`surcouche_c1news.py`, modèle de Jilani `assets/c1news_overlay_src.png`),
+  la **voix C1 NEWS** (Fish Audio `f4dd1fa4d97b41068a795a2619ecd437`, réglée dans `voix.py`) et l'écran de fin « ABONNE-TOI À C1 NEWS » avec le logo.
+- `surcouche` (MAJUSCULES) : `ville` (« SAN FRANCISCO, ÉTATS-UNIS »), `date` (date du jour de la vidéo), `titre` (le fait choc, 1 ou 2 lignes, 60 caractères max ;
+  « | » pour choisir soi-même la coupure), `etiquette` facultative (défaut « ACTUALITÉ »). Pas de l1_noir / l1_rouge / l2_… (c'est TERA 24).
+- « SOURCE : … » s'affiche dans l'étiquette rouge après 5 s (même champ `source` que TERA 24).
+- Dernière phrase exactement : « Donnez votre avis en commentaire, et abonnez-vous à C One News. » (écrit « C One News » : la voix dit alors bien
+  « C1 News » ; écrit « C1 News », elle dit « CNews », la chaîne concurrente).
+- Publication : `publier.py envoyer $J/montage.mp4 c1news/AAAAMMJJ_HHMM.mp4`, `publier.py historique c1news`, `publier.py ajouter c1news …` ; Metricool blogId 8836900.
+- Description : 1 phrase + question + `#c1news #actualite #faitdivers #info #news` (+ 2-3 hashtags du sujet ; jamais #cartels #secte #drogue).
+- **JAMAIS le même sujet que TERA 24** (TikTok compterait du contenu dupliqué entre les 2 comptes) : avant de choisir, compare avec
+  `publier.py historique tera24`, `publier.py historique c1news` et les posts des 3 derniers jours des marques 8676646 (TERA 24) et 8836900 (C1 News).
+- YouTube refuse souvent les téléchargements depuis le serveur (« not a bot ») : prends Dailymotion, les pages vidéo des télés étrangères
+  (ABC7 et CBS marchent avec `sources.py telecharger "ADRESSE"`), X, Instagram, Telegram. Ne cherche pas à contourner le blocage.
 
 ## 3. MIKAGE FILM — scènes de films (TikTok `mikage_film`)
 **Avant tout** : `getBrandSettings`. Si aucune marque n'a `tiktokData = mikage_film`, **ne fabrique rien** : termine avec
