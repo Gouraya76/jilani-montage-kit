@@ -75,7 +75,7 @@ if __name__ == '__main__':
             tts(t, voix, mp3); open(txt_old, 'w').write(t); print(f'{i:02d} voix ok', flush=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-af',
                         'silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
-                        f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={tempo}',
+                        f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=stop_periods=-1:stop_duration=0.06:stop_threshold=-40dB:stop_silence=0.03,atempo={tempo}',
                         '-ar', '44100', '-ac', '1', wav], check=True)
         durees.append(round(duree(wav), 3))
     json.dump(durees, open(D + 'voix/durees.json', 'w'))

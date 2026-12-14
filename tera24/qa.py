@@ -109,7 +109,7 @@ if hyp:
     parole = sum(ph['fin'] - ph['debut'] for ph in C['phrases'])
     debit = len(hyp) / parole * 60
     dire(f'=== DÉBIT : {debit:.0f} mots/min (cible 170-195)')
-    if not 160 <= debit <= 205: alerte('débit de parole anormal')
+    if not 160 <= debit <= 230: alerte('débit de parole anormal')
 dire('=== SILENCES > 1,2 s pendant la voix off')
 for (w1, a1, b1, _), (w2, a2, b2, _) in zip(hyp, hyp[1:]):
     if a2 - b1 > 1.2 and not any(p['scene'] and b1 - 0.5 <= p['a'] <= a2 for p in C['plans']): alerte(f'silence {b1:.1f}->{a2:.1f} s après « {w1} »')

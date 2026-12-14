@@ -38,7 +38,7 @@ TERA = COMPTE in ('tera24', 'c1news')     # comptes d'actu (même fabrication)
 C1 = COMPTE == 'c1news'
 SOUS_TITRES = P.get('sous_titres', not TERA)
 FONDU = 0.5
-PAUSE, PAUSE_BLOC, ENTREE, QUEUE = 0.38, 0.2, 0.25, 0.35
+PAUSE, PAUSE_BLOC, ENTREE, QUEUE = 0.04, 0.0, 0.03, 0.05
 IMAGES_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.bmp')
 
 
